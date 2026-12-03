@@ -8,7 +8,7 @@ Starts with a pair that fixes a common pain: long Claude Code sessions burn toke
 
 | Skill | What it does |
 |---|---|
-| [handoff](skills/handoff/SKILL.md) | `/handoff` writes HANDOFF.md (folder, branch, **worktree path**, done, next, decisions, gotchas), keeps it out of git, scrubs secrets, and prints the one command to start the next session in the right place |
+| [handoff](skills/handoff/SKILL.md) | `/handoff` writes HANDOFF.md (folder, branch, done, next, decisions, gotchas), moves worktree work back to your main project folder, keeps the file out of git, scrubs secrets, and prints how to start the next session |
 | [pickup](skills/pickup/SKILL.md) | `/pickup` reads HANDOFF.md, checks you're in the right folder and branch, flags anything committed since, then starts on the next step |
 
 ## How it works
@@ -20,7 +20,7 @@ long session  ->  /handoff  ->  close it
 cd "<folder>" && claude "/pickup"   ->  fresh context, same place, next step
 ```
 
-**In the Claude desktop app:** start a new session, choose the folder `/handoff` printed, leave **Worktree** off, and type `/pickup`. Worktrees often live in hidden folders; press Cmd+Shift+G in the folder picker and paste the path.
+**In the Claude desktop app:** start a new session in your usual project folder, leave **Worktree** off, and type `/pickup`. If the session worked in a worktree, `/handoff` moves the branch and local files back to the main project folder first, so you never have to find a hidden worktree path.
 
 Both skills work in git worktrees, and the handoff lists the local-only files (like `.env.local`) a fresh folder would be missing.
 
