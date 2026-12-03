@@ -20,6 +20,10 @@ long session  ->  /handoff  ->  close it
 cd "<folder>" && claude "/pickup"   ->  fresh context, same place, next step
 ```
 
+**In the Claude desktop app:** start a new session, choose the folder `/handoff` printed, leave **Worktree** off, and type `/pickup`. Worktrees often live in hidden folders; press Cmd+Shift+G in the folder picker and paste the path.
+
+Both skills work in git worktrees, and the handoff lists the local-only files (like `.env.local`) a fresh folder would be missing.
+
 Why not just `claude --resume`? Resume reloads the whole old conversation, so it saves nothing on tokens. `/clear` works if you never left the folder; this pair works across worktrees, branches and days.
 
 ## Install
